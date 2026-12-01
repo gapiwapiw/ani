@@ -101,8 +101,7 @@ private fun HeroCard(m: CardModel, width: androidx.compose.ui.unit.Dp, onOpen: (
 /** Resolve one configured title to a show group (cached in AnimeConfigRepo). */
 @Composable
 private fun rememberGroup(title: String): ShowGroup? {
-    val resolved by AnimeConfigRepo.resolved
-    return resolved[title]
+    return AnimeConfigRepo.resolved[title]
 }
 
 /** "2 seasons, +1 more" style label for a card. */

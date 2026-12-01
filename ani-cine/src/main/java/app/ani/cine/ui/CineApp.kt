@@ -139,7 +139,7 @@ private fun rememberOnline(): Boolean {
 }
 
 @Composable
-fun AniApp() {
+fun CineApp() {
     val st = Graph.store
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var q by rememberSaveable { mutableStateOf("") }
@@ -198,7 +198,7 @@ fun AniApp() {
                         0 -> HomeScreen(open)
                         1 -> SearchScreen(q, mode, { q = it }, open)
                         2 -> DownloadsScreen { key -> st.group(key)?.let(open) }
-                        else -> SettingsScreen(toast, onLang = { ctx.recreate() })
+                        else -> SettingsScreen(toast, onLang = { (ctx as? android.app.Activity)?.recreate() })
                     }
                 }
             }
@@ -221,7 +221,6 @@ fun AniApp() {
                     onWatch = { s, ep -> target = PlayTarget(g, s, ep) },
                     onDownload = { s, ep -> dlTarget = PlayTarget(g, s, ep) },
                     toast = toast,
-                    onOpenSettings = { openKey = null; tab = 3 },
                 )
             }
         }

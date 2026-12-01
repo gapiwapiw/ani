@@ -124,4 +124,6 @@
     <string name="checking_subs">جارٍ التحقق من المتاح…</string>
     <string name="remove_download">إزالة التحميل</string>
     <string name="of_fmt">%1$s من %2$s</string>
+    <string name="entries_fmt">%1$d مدخلات</string>
+    <string name="plus_more_fmt">+%1$d المزيد</string>
 </resources>

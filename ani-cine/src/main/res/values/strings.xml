@@ -125,4 +125,6 @@
     <string name="checking_subs">Checking what is available…</string>
     <string name="remove_download">Remove download</string>
     <string name="of_fmt">%1$s of %2$s</string>
+    <string name="entries_fmt">%1$d entries</string>
+    <string name="plus_more_fmt">+%1$d more</string>
 </resources>

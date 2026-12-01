@@ -44,6 +44,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ani.cine.R
+import app.ani.cine.Graph
 import app.ani.cine.data.SearchOut
 import app.ani.cine.data.ShowGroup
 import app.ani.cine.data.ShowMeta
@@ -240,7 +241,7 @@ fun SearchScreen(q: String, mode: String, onQ: (String) -> Unit, onOpen: (ShowGr
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             row.forEach { g ->
-                                ShowCard(g.toShow(), g.sub(), null, Modifier.weight(1f)) { onOpen(g) }
+                                ShowCard(g.toShow(), g.subLabel(), null, Modifier.weight(1f)) { onOpen(g) }
                             }
                             repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
                         }

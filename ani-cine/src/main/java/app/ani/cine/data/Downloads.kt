@@ -109,21 +109,21 @@ object Downloads {
 
     // ---- actions ----
     fun pause(item: DlItem) =
-        DownloadService.sendSetStopReason(Graph.app, AniDownloadService::class.java, item.id, 1, false)
+        DownloadService.sendSetStopReason(Graph.app, CineDownloadService::class.java, item.id, 1, false)
 
     fun resume(item: DlItem) {
         if (item.failed) {
             // A failed download is restarted by adding its request again.
             val req = DownloadRequest.Builder(item.id, android.net.Uri.parse(item.meta.optString("m3u8")))
                 .setMimeType("application/x-mpegURL").setData(item.meta.toString().toByteArray()).build()
-            DownloadService.sendAddDownload(Graph.app, AniDownloadService::class.java, req, false)
+            DownloadService.sendAddDownload(Graph.app, CineDownloadService::class.java, req, false)
         } else {
-            DownloadService.sendSetStopReason(Graph.app, AniDownloadService::class.java, item.id, Download.STOP_REASON_NONE, false)
+            DownloadService.sendSetStopReason(Graph.app, CineDownloadService::class.java, item.id, Download.STOP_REASON_NONE, false)
         }
     }
 
     fun remove(item: DlItem) {
-        DownloadService.sendRemoveDownload(Graph.app, AniDownloadService::class.java, item.id, false)
+        DownloadService.sendRemoveDownload(Graph.app, CineDownloadService::class.java, item.id, false)
         runCatching { File(Graph.app.filesDir, "dl/" + safe(item.id)).deleteRecursively() }
     }
 
@@ -188,7 +188,7 @@ object Downloads {
             .put("headers", JSONObject(l.info.headers)).put("subs", subs).put("t", System.currentTimeMillis())
         val request = helper.getDownloadRequest(id, meta.toString().toByteArray())
         helper.release()
-        DownloadService.sendAddDownload(ctx, AniDownloadService::class.java, request, false)
+        DownloadService.sendAddDownload(ctx, CineDownloadService::class.java, request, false)
         refresh()
     }
 

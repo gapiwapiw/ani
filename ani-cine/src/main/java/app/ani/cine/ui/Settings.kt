@@ -3,6 +3,7 @@ package app.ani.cine.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,11 +23,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.ani.cine.BuildConfig
 import app.ani.cine.Graph
 import app.ani.cine.R
+import app.ani.cine.data.AnimeConfigRepo
 import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
@@ -85,6 +88,7 @@ fun SettingsScreen(toast: (String) -> Unit, onLang: () -> Unit = {}) {
     val rs by Graph.resolver.status.collectAsState()
     val cfg = AnimeConfigRepo.config
     val scope = rememberCoroutineScope()
+    val ctx = LocalContext.current
     val speeds = listOf("0.75\u00d7", "1\u00d7", "1.25\u00d7", "1.5\u00d7", "2\u00d7")
     val speedVals = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
     val steps = listOf("5s", "10s", "15s", "30s", "60s")
@@ -157,12 +161,12 @@ fun SettingsScreen(toast: (String) -> Unit, onLang: () -> Unit = {}) {
             Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Btn(
                     stringResource(R.string.s_refresh),
-                    { scope.launch { toast(Graph.resolver.refresh()?.let { stringResource(R.string.s_refresh_failed, it) } ?: stringResource(R.string.s_resolver_updated)) } },
+                    { scope.launch { toast(Graph.resolver.refresh()?.let { ctx.getString(R.string.s_refresh_failed, it) } ?: ctx.getString(R.string.s_resolver_updated)) } },
                     Modifier.weight(1f), ghost = true,
                 )
                 Btn(
                     stringResource(R.string.s_home_refresh),
-                    { scope.launch { toast(AnimeConfigRepo.refresh()?.let { stringResource(R.string.s_refresh_failed, it) } ?: stringResource(R.string.s_home_updated)) } },
+                    { scope.launch { toast(AnimeConfigRepo.refresh()?.let { ctx.getString(R.string.s_refresh_failed, it) } ?: ctx.getString(R.string.s_home_updated)) } },
                     Modifier.weight(1f), ghost = true,
                 )
             }

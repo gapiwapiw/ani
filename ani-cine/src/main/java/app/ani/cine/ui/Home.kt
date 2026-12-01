@@ -28,6 +28,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.ani.cine.R
+import app.ani.cine.Graph
 import app.ani.cine.data.AnimeConfigRepo
 import app.ani.cine.data.AnimePick
 import app.ani.cine.data.ShowGroup
@@ -102,6 +103,16 @@ private fun HeroCard(m: CardModel, width: androidx.compose.ui.unit.Dp, onOpen: (
 private fun rememberGroup(title: String): ShowGroup? {
     val resolved by AnimeConfigRepo.resolved
     return resolved[title]
+}
+
+/** "2 seasons, +1 more" style label for a card. */
+@Composable
+fun ShowGroup.subLabel(): String {
+    val n = seasons.count { it.kind == "season" }
+    val o = seasons.size - n
+    val a = when (n) { 0 -> ""; 1 -> stringResource(R.string.one_season); else -> stringResource(R.string.seasons_fmt, n) }
+    val b = if (o > 0) (if (n == 0) stringResource(R.string.entries_fmt, o) else stringResource(R.string.plus_more_fmt, o)) else ""
+    return listOf(a, b).filter { it.isNotEmpty() }.joinToString(", ")
 }
 
 @Composable

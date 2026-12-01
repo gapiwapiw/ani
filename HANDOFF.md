@@ -38,7 +38,7 @@ Gotchas learned: Compose 1.13 needs compileSdk 37.1, so build.gradle.kts uses `c
 Dispatch/poll with the token via the Actions API (`POST /actions/workflows/<file>/dispatches` needs `Content-Type: application/json`). Job logs: `GET /actions/jobs/<id>/logs` (follow redirects).
 
 ## Status (ani-cine, 2026-12-01)
-New module `ani-cine/` (applicationId `app.ani.cine`, installable beside the main app): Cinemana-look client on the same resolver.js backend. Read **readthisifyouareglm.md** for full docs (structure, anime.json format, CI). NOT yet built in CI, NOT run on a device.
+New module `ani-cine/` (applicationId `app.ani.cine`, installable beside the main app): Cinemana-look client on the same resolver.js backend. Read **readthisifyouareglm.md** for full docs (structure, anime.json format, CI). CI green (`build-cine` run 46550933855, artifact `cine-debug`). NOT run on a device.
 - [x] Cinemana theme (dark navy #051016, red #C8140B accent, Almarai font from the Cinemana APK, SIL OFL)
 - [x] Tabs: Home / Downloads / Search / Settings (الحساب → الإعدادات, Person icon); no المجموعات, no Sections, no Cinemana login/promo cards
 - [x] Home from repo-root `anime.json`: featured hero posters (IMDb badge + 4K/famous tag) + genre rows; remote-first fetch (BuildConfig.ANIME_URL) with bundled fallback; refresh in Settings
@@ -46,7 +46,7 @@ New module `ani-cine/` (applicationId `app.ani.cine`, installable beside the mai
 - [x] Player: resolution, subtitles, aspect ratio, seek step (prefs 5–60s), speed, auto-next toggle, "Ani settings" row → closes player, opens Settings tab; no scrubbing toggle
 - [x] Show page: no cast/crew, no similar works
 - [x] Full EN/AR strings + RTL (supportsRtl, LocaleHelper in attachBaseContext, prefs.lang, recreate on change)
-- [x] settings.gradle.kts includes :ani-cine; .github/workflows/build-cine.yml builds :ani-cine:assembleDebug → artifact `cine-debug`
+- [x] settings.gradle.kts includes :ani-cine; .github/workflows/build-cine.yml builds :ani-cine:assembleDebug → artifact `cine-debug` (CI green after 2 fix rounds: CineApp rename/service refs/imports, then direct Map read on AnimeConfigRepo.resolved)
 
 ## Status
 - [x] Repo + workflow + Gradle project skeleton compiles in CI (run green, APK artifact `app-debug`)
@@ -61,7 +61,7 @@ New module `ani-cine/` (applicationId `app.ani.cine`, installable beside the mai
 - [ ] On-device verification of everything above (nothing has been run on a phone)
 
 ## Next steps
-1. ani-cine: get `.github/workflows/build-cine.yml` green (never compiled yet — expect a round of import/signature fixes), then on-device test: tabs, home from anime.json, search recents long-press delete, player panel, AR/EN + RTL.
+1. ani-cine: CI green (artifact `cine-debug`). On-device test: tabs, home from anime.json, search recents long-press delete, player panel, AR/EN + RTL.
 2. ani-cine: edit `anime.json` freely (featured + genre rows); titles must match what resolver search returns or the shelf entry is skipped.
 3. Main app: install the CI APK on a phone and test in this order: search -> show page -> play -> download -> airplane-mode playback. Fix resolver.js first if search/sources fail (all site logic is there).
 4. Main app known gaps: downloaded episodes are not marked in the episode list beyond the ring, no storage-location setting.

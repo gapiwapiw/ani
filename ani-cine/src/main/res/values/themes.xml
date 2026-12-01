@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AniCine" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#051016</item>
+        <item name="android:colorBackground">#051016</item>
+        <item name="android:statusBarColor">#051016</item>
+        <item name="android:navigationBarColor">#051016</item>
+    </style>
+</resources>

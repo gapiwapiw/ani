@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "featured": [
+    { "title": "Frieren: Beyond Journey's End", "tag": "4K" },
+    { "title": "Attack on Titan", "tag": "4K" },
+    { "title": "Jujutsu Kaisen", "tag": "famous" },
+    { "title": "One Piece", "tag": "famous" },
+    { "title": "Demon Slayer: Kimetsu no Yaiba", "tag": "4K" },
+    { "title": "Fullmetal Alchemist: Brotherhood", "tag": "famous" }
+  ],
+  "rows": [
+    {
+      "id": "action",
+      "title": "Action",
+      "titleAr": "أكشن",
+      "titles": ["Attack on Titan", "Jujutsu Kaisen", "Demon Slayer: Kimetsu no Yaiba", "Chainsaw Man", "Vinland Saga", "Cyberpunk: Edgerunners"]
+    },
+    {
+      "id": "adventure",
+      "title": "Adventure",
+      "titleAr": "مغامرة",
+      "titles": ["One Piece", "Hunter x Hunter", "Frieren: Beyond Journey's End", "Mushoku Tensei: Jobless Reincarnation"]
+    },
+    {
+      "id": "fantasy",
+      "title": "Fantasy",
+      "titleAr": "خيال",
+      "titles": ["Fullmetal Alchemist: Brotherhood", "Re:Zero kara Hajimeru Isekai Seikatsu", "Mushishi", "Made in Abyss"]
+    },
+    {
+      "id": "drama",
+      "title": "Drama",
+      "titleAr": "دراما",
+      "titles": ["Vinland Saga", "March Comes in Like a Lion", "A Silent Voice", "Your Name"]
+    },
+    {
+      "id": "comedy",
+      "title": "Comedy",
+      "titleAr": "كوميديا",
+      "titles": ["Spy x Family", "Kaguya-sama: Love is War", "Gintama", "Saiki Kusuo no Psi-nan"]
+    },
+    {
+      "id": "sci-fi",
+      "title": "Sci-Fi",
+      "titleAr": "خيال علمي",
+      "titles": ["Steins;Gate", "Cowboy Bebop", "Death Note", "Psycho-Pass", "Dr. Stone"]
+    }
+  ]
+}

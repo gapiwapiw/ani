@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">ani cine</string>
+    <string name="dl_channel">Downloads</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_downloads">Downloads</string>
+    <string name="tab_search">Search</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="search_hint">Search anime…</string>
+    <string name="recent_searches">Recent searches</string>
+    <string name="remove_from_recent">Remove from recent searches?</string>
+    <string name="remove_from_recent_msg">“%1$s” will no longer appear in your recent searches.</string>
+    <string name="remove">Remove</string>
+    <string name="cancel">Cancel</string>
+    <string name="clear">Clear</string>
+    <string name="find_something">Find something to watch</string>
+    <string name="type_a_title">Type a title above.</string>
+    <string name="searching">Searching…</string>
+    <string name="no_results">No results for “%1$s”</string>
+    <string name="no_results_hint">Check the spelling, or try the original Japanese title.</string>
+    <string name="search_failed">Couldn’t search</string>
+    <string name="sub">Sub</string>
+    <string name="dub">Dub</string>
+
+    <string name="continue_watching">Continue watching</string>
+    <string name="featured">Featured</string>
+    <string name="watched_episode">Watched episode %1$s</string>
+    <string name="episode_left">Episode %1$s, %2$d min left</string>
+    <string name="seasons_fmt">%1$d seasons</string>
+    <string name="one_season">1 season</string>
+    <string name="offline_banner">You are offline. Downloaded episodes still play.</string>
+    <string name="nothing_here">Nothing here yet</string>
+    <string name="get_started">Search for a title to get started.</string>
+
+    <string name="downloads_title">Downloads</string>
+    <string name="no_downloads">No downloads yet</string>
+    <string name="no_downloads_hint">Downloaded episodes appear here and play without a connection.</string>
+    <string name="downloading_fmt">%1$d downloading</string>
+    <string name="paused_fmt">%1$d paused</string>
+    <string name="finished_fmt">%1$d finished</string>
+    <string name="used_free_fmt">%1$s used, %2$s free</string>
+    <string name="episode_fmt">Episode %1$s, %2$s</string>
+    <string name="failed_retry">Failed. Tap the ring to retry</string>
+    <string name="starting">Starting…</string>
+    <string name="download_started">Download started</string>
+    <string name="download_failed">Could not start the download</string>
+    <string name="download_quality">Download quality</string>
+    <string name="subtitles_in_download">Subtitles in download</string>
+    <string name="start_download">Download</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="s_playback">Playback</string>
+    <string name="s_sub_lang">Subtitle language</string>
+    <string name="s_sub_size">Subtitle size</string>
+    <string name="s_speed">Default speed</string>
+    <string name="s_seek_step">Seek step</string>
+    <string name="s_auto_next">Auto-play next episode</string>
+    <string name="s_language">App language</string>
+    <string name="s_lang_system">System</string>
+    <string name="s_source">Source</string>
+    <string name="s_resolver">Resolver</string>
+    <string name="s_version">Version</string>
+    <string name="s_last_update">Last update</string>
+    <string name="s_never">Never</string>
+    <string name="s_refresh">Refresh</string>
+    <string name="s_resolver_updated">Resolver updated</string>
+    <string name="s_refresh_failed">Refresh failed: %1$s</string>
+    <string name="s_home_source">Home menu source</string>
+    <string name="s_home_refresh">Refresh home menu</string>
+    <string name="s_home_updated">Home menu updated</string>
+    <string name="s_about">About</string>
+    <string name="s_off">Off</string>
+    <string name="s_best">Best</string>
+    <string name="s_about_line">History, my list and settings are stored on this device. Downloads stay until you remove them.</string>
+
+    <string name="show_episodes_fmt">%1$d episodes</string>
+    <string name="episodes">Episodes</string>
+    <string name="loading_episodes">Loading episodes…</string>
+    <string name="episodes_failed">Couldn’t load episodes</string>
+    <string name="try_later">Try again later.</string>
+    <string name="more">More</string>
+    <string name="less">Less</string>
+    <string name="watch">Watch</string>
+    <string name="continue_episode">Continue episode %1$s</string>
+    <string name="watch_episode">Watch episode %1$s</string>
+    <string name="watch_later">Watch later</string>
+    <string name="saved_later">Saved to watch later</string>
+    <string name="removed_later">Removed from watch later</string>
+    <string name="download">Download</string>
+
+    <string name="player_quality">Resolution</string>
+    <string name="player_auto">Auto</string>
+    <string name="player_subtitles">Subtitles</string>
+    <string name="player_speed">Playback speed</string>
+    <string name="player_aspect">Aspect ratio</string>
+    <string name="player_aspect_fit">Fit screen</string>
+    <string name="player_aspect_fill">Fill screen</string>
+    <string name="player_seek_step">Seek step</string>
+    <string name="player_auto_next">Auto-play next episode</string>
+    <string name="player_ani_settings">Ani settings</string>
+    <string name="player_close">Close player</string>
+    <string name="player_play_pause">Play or pause</string>
+    <string name="player_back_fmt">Back %1$d seconds</string>
+    <string name="player_fwd_fmt">Forward %1$d seconds</string>
+    <string name="player_fill">Fill screen</string>
+    <string name="player_options">Options</string>
+    <string name="player_error_title">Couldn’t play this episode</string>
+    <string name="player_try_again">Try again</string>
+    <string name="player_close_btn">Close</string>
+    <string name="player_loading">Loading…</string>
+    <string name="episode_short">Episode %1$s</string>
+
+    <string name="ok">OK</string>
+    <string name="added_list">Added to my list</string>
+    <string name="removed_list">Removed from my list</string>
+    <string name="my_list">Add to my list</string>
+    <string name="no_episodes">No episodes</string>
+    <string name="no_episodes_hint">Nothing is available for %1$s yet.</string>
+    <string name="show_more_eps">Show more</string>
+    <string name="back">Back</string>
+    <string name="dl_episode_title">Download episode %1$s</string>
+    <string name="dl_choose_hint">Choose subtitle languages and quality.</string>
+    <string name="checking_subs">Checking what is available…</string>
+    <string name="remove_download">Remove download</string>
+    <string name="of_fmt">%1$s of %2$s</string>
+    <string name="entries_fmt">%1$d entries</string>
+    <string name="plus_more_fmt">+%1$d more</string>
+</resources>

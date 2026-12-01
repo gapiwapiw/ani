@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dl_channel">التحميلات</string>
+
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_downloads">التحميلات</string>
+    <string name="tab_search">بحث</string>
+    <string name="tab_settings">الإعدادات</string>
+
+    <string name="search_hint">ابحث عن أنمي…</string>
+    <string name="recent_searches">عمليات البحث الأخيرة</string>
+    <string name="remove_from_recent">إزالة من عمليات البحث الأخيرة؟</string>
+    <string name="remove_from_recent_msg">لن يظهر "%1$s" بعد الآن في عمليات البحث الأخيرة.</string>
+    <string name="remove">إزالة</string>
+    <string name="cancel">إلغاء</string>
+    <string name="clear">مسح</string>
+    <string name="find_something">ابحث عن شيء لمشاهدته</string>
+    <string name="type_a_title">اكتب العنوان في الأعلى.</string>
+    <string name="searching">جارٍ البحث…</string>
+    <string name="no_results">لا توجد نتائج لـ "%1$s"</string>
+    <string name="no_results_hint">تحقق من الكتابة أو جرّب العنوان الياباني الأصلي.</string>
+    <string name="search_failed">تعذّر البحث</string>
+    <string name="sub">مترجم</string>
+    <string name="dub">مدبلج</string>
+
+    <string name="continue_watching">متابعة المشاهدة</string>
+    <string name="featured">مميز</string>
+    <string name="watched_episode">تمت مشاهدة الحلقة %1$s</string>
+    <string name="episode_left">الحلقة %1$s، يتبقى %2$d دقيقة</string>
+    <string name="seasons_fmt">%1$d مواسم</string>
+    <string name="one_season">موسم واحد</string>
+    <string name="offline_banner">أنت غير متصل. الحلقات المحمّلة تعمل بدون إنترنت.</string>
+    <string name="nothing_here">لا يوجد شيء بعد</string>
+    <string name="get_started">ابحث عن عنوان للبدء.</string>
+
+    <string name="downloads_title">التحميلات</string>
+    <string name="no_downloads">لا توجد تحميلات بعد</string>
+    <string name="no_downloads_hint">الحلقات المحمّلة تظهر هنا وتعمل بدون اتصال.</string>
+    <string name="downloading_fmt">%1$d قيد التحميل</string>
+    <string name="paused_fmt">%1$d متوقف</string>
+    <string name="finished_fmt">%1$d مكتمل</string>
+    <string name="used_free_fmt">%1$s مستخدم، %2$s متاح</string>
+    <string name="episode_fmt">الحلقة %1$s، %2$s</string>
+    <string name="failed_retry">فشل. انقر على الدائرة لإعادة المحاولة</string>
+    <string name="starting">جارٍ البدء…</string>
+    <string name="download_started">بدأ التحميل</string>
+    <string name="download_failed">تعذّر بدء التحميل</string>
+    <string name="download_quality">جودة التحميل</string>
+    <string name="subtitles_in_download">الترجمات في التحميل</string>
+    <string name="start_download">تحميل</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="s_playback">التشغيل</string>
+    <string name="s_sub_lang">لغة الترجمة</string>
+    <string name="s_sub_size">حجم الترجمة</string>
+    <string name="s_speed">سرعة العرض الافتراضية</string>
+    <string name="s_seek_step">فترة تمرير الفيديو</string>
+    <string name="s_auto_next">بدء الحلقة التالية تلقائيًا</string>
+    <string name="s_language">لغة التطبيق</string>
+    <string name="s_lang_system">النظام</string>
+    <string name="s_source">المصدر</string>
+    <string name="s_resolver">المحلل</string>
+    <string name="s_version">الإصدار</string>
+    <string name="s_last_update">آخر تحديث</string>
+    <string name="s_never">أبدًا</string>
+    <string name="s_refresh">تحديث</string>
+    <string name="s_resolver_updated">تم تحديث المحلل</string>
+    <string name="s_refresh_failed">فشل التحديث: %1$s</string>
+    <string name="s_home_source">مصدر القائمة الرئيسية</string>
+    <string name="s_home_refresh">تحديث القائمة الرئيسية</string>
+    <string name="s_home_updated">تم تحديث القائمة الرئيسية</string>
+    <string name="s_about">حول</string>
+    <string name="s_off">إيقاف</string>
+    <string name="s_best">الأفضل</string>
+    <string name="s_about_line">السجل والقائمة والإعدادات محفوظة على هذا الجهاز. التحميلات تبقى حتى تحذفها.</string>
+
+    <string name="show_episodes_fmt">%1$d حلقات</string>
+    <string name="episodes">الحلقات</string>
+    <string name="loading_episodes">جارٍ تحميل الحلقات…</string>
+    <string name="episodes_failed">تعذّر تحميل الحلقات</string>
+    <string name="try_later">حاول مجددًا لاحقًا.</string>
+    <string name="more">المزيد</string>
+    <string name="less">أقل</string>
+    <string name="watch">مشاهدة</string>
+    <string name="continue_episode">متابعة الحلقة %1$s</string>
+    <string name="watch_episode">مشاهدة الحلقة %1$s</string>
+    <string name="watch_later">المشاهدة لاحقًا</string>
+    <string name="saved_later">حُفظ في المشاهدة لاحقًا</string>
+    <string name="removed_later">أُزيل من المشاهدة لاحقًا</string>
+    <string name="download">تحميل</string>
+
+    <string name="player_quality">الدقة</string>
+    <string name="player_auto">تلقائي</string>
+    <string name="player_subtitles">الترجمة</string>
+    <string name="player_speed">سرعة العرض</string>
+    <string name="player_aspect">ابعاد الشاشة</string>
+    <string name="player_aspect_fit">ملائمة الشاشة</string>
+    <string name="player_aspect_fill">ملء الشاشة</string>
+    <string name="player_seek_step">فترة تمرير الفيديو</string>
+    <string name="player_auto_next">بدء الحلقة التالية تلقائيًا</string>
+    <string name="player_ani_settings">إعدادات Ani</string>
+    <string name="player_close">إغلاق المشغل</string>
+    <string name="player_play_pause">تشغيل أو إيقاف</string>
+    <string name="player_back_fmt">رجوع %1$d ثانية</string>
+    <string name="player_fwd_fmt">تقديم %1$d ثانية</string>
+    <string name="player_fill">ملء الشاشة</string>
+    <string name="player_options">خيارات</string>
+    <string name="player_error_title">تعذّر تشغيل هذه الحلقة</string>
+    <string name="player_try_again">حاول مجددًا</string>
+    <string name="player_close_btn">إغلاق</string>
+    <string name="player_loading">جارٍ التحميل…</string>
+    <string name="episode_short">الحلقة %1$s</string>
+
+    <string name="ok">حسنًا</string>
+</resources>

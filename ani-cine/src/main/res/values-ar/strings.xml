@@ -112,4 +112,16 @@
     <string name="episode_short">الحلقة %1$s</string>
 
     <string name="ok">حسنًا</string>
+    <string name="added_list">أُضيف إلى قائمتي</string>
+    <string name="removed_list">أُزيل من قائمتي</string>
+    <string name="my_list">إضافة إلى قائمتي</string>
+    <string name="no_episodes">لا توجد حلقات</string>
+    <string name="no_episodes_hint">لا يوجد شيء متاح لـ %1$s بعد.</string>
+    <string name="show_more_eps">عرض المزيد</string>
+    <string name="back">رجوع</string>
+    <string name="dl_episode_title">تحميل الحلقة %1$s</string>
+    <string name="dl_choose_hint">اختر لغات الترجمة والجودة.</string>
+    <string name="checking_subs">جارٍ التحقق من المتاح…</string>
+    <string name="remove_download">إزالة التحميل</string>
+    <string name="of_fmt">%1$s من %2$s</string>
 </resources>

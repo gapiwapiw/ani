@@ -14,7 +14,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import app.ani.cine.R
 import app.ani.cine.data.DlItem
 import app.ani.cine.data.Downloads
 import app.ani.cine.data.Show
@@ -26,20 +28,20 @@ fun DownloadsScreen(onOpen: (String) -> Unit) {
     val items by Downloads.items.collectAsState()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp)) {
         if (items.isEmpty()) {
-            Empty("No downloads yet", "Downloaded episodes appear here and play without a connection.")
+            Empty(stringResource(R.string.no_downloads), stringResource(R.string.no_downloads_hint))
             return@Column
         }
         val run = items.count { it.active }
         val done = items.count { it.done }
         val paused = items.size - run - done
         val parts = listOfNotNull(
-            if (run > 0) "$run downloading" else null,
-            if (paused > 0) "$paused paused" else null,
-            if (done > 0) "$done finished" else null,
+            if (run > 0) stringResource(R.string.downloading_fmt, run) else null,
+            if (paused > 0) stringResource(R.string.paused_fmt, paused) else null,
+            if (done > 0) stringResource(R.string.finished_fmt, done) else null,
         )
         AText(parts.joinToString(", "), Modifier.padding(bottom = 4.dp), size = 12, color = C.Mut)
         AText(
-            "${mb(Downloads.usedBytes())} used, ${mb(Downloads.freeBytes())} free",
+            stringResource(R.string.used_free_fmt, mb(Downloads.usedBytes()), mb(Downloads.freeBytes())),
             Modifier.padding(bottom = 8.dp), size = 12, color = C.Mut,
         )
         items.forEachIndexed { idx, d -> Row2(d, onOpen); if (idx < items.lastIndex) Hair() }
@@ -59,16 +61,16 @@ private fun Row2(d: DlItem, onOpen: (String) -> Unit) {
         Column(Modifier.weight(1f)) {
             AText(d.title, weight = 500, maxLines = 1)
             val size = when {
-                d.failed -> "Failed. Tap the ring to retry"
+                d.failed -> stringResource(R.string.failed_retry)
                 d.done -> mb(d.bytes)
-                d.total > 0 -> "${mb(d.bytes)} of ${mb(d.total)}"
-                else -> "Starting…"
+                d.total > 0 -> stringResource(R.string.of_fmt, mb(d.bytes), mb(d.total))
+                else -> stringResource(R.string.starting)
             }
-            AText("Episode ${d.ep}, $size", Modifier.padding(top = 2.dp), size = 12, color = C.Mut, maxLines = 1)
+            AText(stringResource(R.string.episode_fmt, d.ep, size), Modifier.padding(top = 2.dp), size = 12, color = C.Mut, maxLines = 1)
             if (!d.done) PBar(d.pct / 100f, Modifier.fillMaxWidth().padding(top = 8.dp))
         }
         if (d.done) {
-            IconBtn(AniIcons.Close, "Remove download", { Downloads.remove(d) })
+            IconBtn(AniIcons.Close, stringResource(R.string.remove_download), { Downloads.remove(d) })
         } else {
             Ring(st, pct) { if (d.active) Downloads.pause(d) else Downloads.resume(d) }
         }

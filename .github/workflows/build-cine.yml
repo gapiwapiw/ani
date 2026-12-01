@@ -1,0 +1,44 @@
+name: build-cine
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ani-cine/**'
+      - 'anime.json'
+      - 'resolver.js'
+      - 'settings.gradle.kts'
+      - 'gradle/libs.versions.toml'
+  pull_request:
+    paths:
+      - 'ani-cine/**'
+      - 'anime.json'
+      - 'resolver.js'
+      - 'settings.gradle.kts'
+      - 'gradle/libs.versions.toml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.2'
+      - name: Build ani-cine debug APK
+        run: gradle :ani-cine:assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cine-debug
+          path: ani-cine/build/outputs/apk/debug/*.apk
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cine-reports
+          path: ani-cine/build/reports
+          if-no-files-found: ignore

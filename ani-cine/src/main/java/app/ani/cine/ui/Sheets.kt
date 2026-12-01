@@ -29,7 +29,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import app.ani.cine.R
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
@@ -88,14 +90,14 @@ fun DownloadSheet(
                     Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp, bottom = 16.dp)
                         .width(32.dp).height(3.dp).clip(RoundedCornerShape(2.dp)).background(C.S3),
                 )
-                AText("Download episode $ep", size = 18, weight = 600)
-                AText("Choose subtitle languages and quality.", Modifier.padding(top = 2.dp, bottom = 16.dp), color = C.Mut)
+                AText(stringResource(R.string.dl_episode_title, ep), size = 18, weight = 600)
+                AText(stringResource(R.string.dl_choose_hint), Modifier.padding(top = 2.dp, bottom = 16.dp), color = C.Mut)
                 when {
                     error != null -> AText(error, Modifier.padding(bottom = 16.dp), color = C.Mut)
-                    subs == null -> AText("Checking what is available…", Modifier.padding(bottom = 16.dp), color = C.Mut)
+                    subs == null -> AText(stringResource(R.string.checking_subs), Modifier.padding(bottom = 16.dp), color = C.Mut)
                     else -> {
                         if (subs.isNotEmpty()) {
-                            AText("Subtitles", Modifier.padding(bottom = 8.dp), weight = 500, color = C.Mut)
+                            AText(stringResource(R.string.player_subtitles), Modifier.padding(bottom = 8.dp), weight = 500, color = C.Mut)
                             Column(Modifier.heightIn(max = 220.dp).verticalScroll(rememberScrollState())) {
                                 subs.forEachIndexed { i, t ->
                                     SubRow(t.label.ifBlank { t.lang }, i in picked) {
@@ -104,19 +106,19 @@ fun DownloadSheet(
                                 }
                             }
                         }
-                        AText("Quality", Modifier.padding(top = 8.dp, bottom = 8.dp), weight = 500, color = C.Mut)
+                        AText(stringResource(R.string.download_quality), Modifier.padding(top = 8.dp, bottom = 8.dp), weight = 500, color = C.Mut)
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            (listOf("Best") + qualities).forEach { t ->
-                                val v = if (t == "Best") "best" else t
+                            (listOf(stringResource(R.string.s_best)) + qualities).forEach { t ->
+                                val v = if (t == stringResource(R.string.s_best)) "best" else t
                                 Chip(t, on = v == q) { q = v }
                             }
                         }
                     }
                 }
                 Row(Modifier.padding(top = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Btn("Cancel", onClose, Modifier.weight(1f), ghost = true)
+                    Btn(stringResource(R.string.cancel), onClose, Modifier.weight(1f), ghost = true)
                     Btn(
-                        if (busy) "Starting…" else "Download",
+                        stringResource(if (busy) R.string.starting else R.string.download),
                         { if (!busy && subs != null && error == null) onStart(DlChoice(q, picked.sorted().map { subs[it] })) },
                         Modifier.weight(1f),
                     )

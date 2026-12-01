@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "ani"
 include(":app")
+include(":ani-cine")

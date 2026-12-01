@@ -257,7 +257,7 @@ fun AniApp() {
         AnimatedVisibility(target != null, enter = fadeIn(motion(Motion.D2)), exit = fadeOut(motion(Motion.D2))) {
             val tg = remember(target) { target }
             if (tg != null) {
-                PlayerScreen(tg.g, tg.season, tg.ep) { target = null }
+                PlayerScreen(tg.g, tg.season, tg.ep, onOpenSettings = { target = null; openKey = null; tab = 3 }) { target = null }
             }
         }
 

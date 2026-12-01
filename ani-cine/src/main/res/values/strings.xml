@@ -113,4 +113,16 @@
     <string name="episode_short">Episode %1$s</string>
 
     <string name="ok">OK</string>
+    <string name="added_list">Added to my list</string>
+    <string name="removed_list">Removed from my list</string>
+    <string name="my_list">Add to my list</string>
+    <string name="no_episodes">No episodes</string>
+    <string name="no_episodes_hint">Nothing is available for %1$s yet.</string>
+    <string name="show_more_eps">Show more</string>
+    <string name="back">Back</string>
+    <string name="dl_episode_title">Download episode %1$s</string>
+    <string name="dl_choose_hint">Choose subtitle languages and quality.</string>
+    <string name="checking_subs">Checking what is available…</string>
+    <string name="remove_download">Remove download</string>
+    <string name="of_fmt">%1$s of %2$s</string>
 </resources>

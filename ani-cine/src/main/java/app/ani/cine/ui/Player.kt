@@ -49,7 +49,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import app.ani.cine.R
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -97,6 +99,22 @@ private fun MenuGroup(title: String, options: List<String>, selected: Int, onSel
     }
 }
 
+@Composable
+private fun ToggleLine(label: String, on: Boolean, onToggle: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(Shp.R2).tap { onToggle(!on) }.padding(12.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        AText(label, color = if (on) C.Ac2 else C.Tx)
+        Box(
+            Modifier.size(18.dp).clip(CircleShape)
+                .background(if (on) C.Ac else Color.Transparent)
+                .hairBorder(CircleShape),
+        ) { if (on) AIcon(AniIcons.Check, C.OnAc, 12.dp, Modifier.align(Alignment.Center)) }
+    }
+}
+
 private val SPEEDS = listOf("0.75×", "1×", "1.25×", "1.5×", "2×")
 private val SPEED_VALUES = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
 
@@ -127,7 +145,7 @@ private fun buildPlayer(ctx: Context, l: Loaded, startMs: Long, speed: Float): E
 
 @OptIn(UnstableApi::class)
 @Composable
-fun PlayerScreen(g: ShowGroup, season: SeasonRef, startEp: String, onClose: () -> Unit) {
+fun PlayerScreen(g: ShowGroup, season: SeasonRef, startEp: String, onOpenSettings: () -> Unit = {}, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val st = Graph.store
     val prefs = st.prefs
@@ -141,6 +159,8 @@ fun PlayerScreen(g: ShowGroup, season: SeasonRef, startEp: String, onClose: () -
     var quality by remember { mutableIntStateOf(0) }
     var subIdx by remember { mutableIntStateOf(-1) }
     var speed by remember { mutableIntStateOf(SPEED_VALUES.indexOf(prefs.speed).coerceAtLeast(1)) }
+    val stepSec = prefs.seekStep
+    val autoNext = prefs.autoNext
     var playing by remember { mutableStateOf(true) }
     var buffering by remember { mutableStateOf(true) }
     var playErr by remember { mutableStateOf<String?>(null) }
@@ -187,8 +207,10 @@ fun PlayerScreen(g: ShowGroup, season: SeasonRef, startEp: String, onClose: () -
                 buffering = state == Player.STATE_BUFFERING
                 if (state == Player.STATE_ENDED) {
                     saveProgress()
-                    val i = epList.indexOfFirst { it.number == ep }
-                    if (i >= 0 && i + 1 < epList.size) ep = epList[i + 1].number
+                    if (autoNext) {
+                        val i = epList.indexOfFirst { it.number == ep }
+                        if (i >= 0 && i + 1 < epList.size) ep = epList[i + 1].number
+                    }
                 }
             }
             override fun onPlayerError(error: PlaybackException) { playErr = error.message ?: "Playback error" }
@@ -291,7 +313,8 @@ fun PlayerScreen(g: ShowGroup, season: SeasonRef, startEp: String, onClose: () -
                     onDoubleTap = { o ->
                         val p = player ?: return@detectTapGestures
                         val d = p.duration.coerceAtLeast(0L)
-                        val to = if (o.x < size.width / 2) p.currentPosition - 10_000 else p.currentPosition + 10_000
+                        val stepMs = stepSec * 1000L
+                        val to = if (o.x < size.width / 2) p.currentPosition - stepMs else p.currentPosition + stepMs
                         p.seekTo(to.coerceIn(0L, if (d > 0) d else Long.MAX_VALUE))
                         tick++
                     },
@@ -326,15 +349,15 @@ fun PlayerScreen(g: ShowGroup, season: SeasonRef, startEp: String, onClose: () -
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                AText("Couldn’t play this episode", size = 16, weight = 500)
+                AText(stringResource(R.string.player_error_title), size = 16, weight = 500)
                 AText(status, color = C.Mut, align = TextAlign.Center)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Btn("Try again", { attempt++ }, ghost = true)
-                    Btn("Close", onClose, ghost = true)
+                    Btn(stringResource(R.string.player_try_again), { attempt++ }, ghost = true)
+                    Btn(stringResource(R.string.player_close_btn), onClose, ghost = true)
                 }
             }
         } else if (load is Load.Busy || buffering) {
-            AText("Loading…", Modifier.align(Alignment.Center), color = C.Tx.copy(alpha = 0.7f))
+            AText(stringResource(R.string.player_loading), Modifier.align(Alignment.Center), color = C.Tx.copy(alpha = 0.7f))
         }
         AnimatedVisibility(ui || status != null, enter = fadeIn(motion(Motion.D3)), exit = fadeOut(motion(Motion.D3))) {
             Box(
@@ -350,29 +373,29 @@ fun PlayerScreen(g: ShowGroup, season: SeasonRef, startEp: String, onClose: () -
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    IconBtn(AniIcons.Back, "Close player", onClose)
+                    IconBtn(AniIcons.Back, stringResource(R.string.player_close), onClose)
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                         AText(title, Modifier.weight(1f, fill = false), size = 16, weight = 500, maxLines = 1)
-                        AText("Episode $ep", Modifier.padding(start = 8.dp), color = C.Tx.copy(alpha = 0.7f), maxLines = 1)
+                        AText(stringResource(R.string.episode_short, ep), Modifier.padding(start = 8.dp), color = C.Tx.copy(alpha = 0.7f), maxLines = 1)
                     }
-                    IconBtn(AniIcons.Tune, "Options", { menu = true; tick++ })
+                    IconBtn(AniIcons.Tune, stringResource(R.string.player_options), { menu = true; tick++ })
                 }
                 Row(
                     Modifier.align(Alignment.Center),
                     horizontalArrangement = Arrangement.spacedBy(32.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    PlayerBtn(AniIcons.Rewind, "Back 10 seconds", 36.dp) {
-                        player?.seekTo((player.currentPosition - 10_000).coerceAtLeast(0L)); tick++
+                    PlayerBtn(AniIcons.Rewind, stringResource(R.string.player_back_fmt, stepSec), 36.dp) {
+                        player?.seekTo((player.currentPosition - stepSec * 1000L).coerceAtLeast(0L)); tick++
                     }
                     PlayerBtn(
                         if (playing) AniIcons.PauseFilled else AniIcons.PlayFilled,
                         "Play or pause", 56.dp,
                     ) { player?.let { it.playWhenReady = !it.playWhenReady }; tick++ }
-                    PlayerBtn(AniIcons.Forward, "Forward 10 seconds", 36.dp) {
+                    PlayerBtn(AniIcons.Forward, stringResource(R.string.player_fwd_fmt, stepSec), 36.dp) {
                         player?.let { p ->
                             val d = p.duration.coerceAtLeast(0L)
-                            p.seekTo((p.currentPosition + 10_000).coerceIn(0L, if (d > 0) d else Long.MAX_VALUE))
+                            p.seekTo((p.currentPosition + stepSec * 1000L).coerceIn(0L, if (d > 0) d else Long.MAX_VALUE))
                         }
                         tick++
                     }
@@ -389,7 +412,7 @@ fun PlayerScreen(g: ShowGroup, season: SeasonRef, startEp: String, onClose: () -
                         Modifier.weight(1f),
                     )
                     AText(fm(durMs), Modifier.widthIn(min = 44.dp), align = TextAlign.Center)
-                    IconBtn(AniIcons.Expand, "Fill screen", { fill = !fill; tick++ })
+                    IconBtn(AniIcons.Expand, stringResource(R.string.player_fill), { fill = !fill; tick++ })
                 }
             }
         }
@@ -407,11 +430,31 @@ fun PlayerScreen(g: ShowGroup, season: SeasonRef, startEp: String, onClose: () -
                         .plainClick { }
                         .verticalScroll(rememberScrollState()).padding(8.dp),
                 ) {
-                    val qs = listOf("Auto") + (loaded?.info?.qualities?.map { it.label } ?: emptyList())
-                    MenuGroup("Quality", qs, quality) { quality = it }
-                    val ss = listOf("Off") + (loaded?.tracks?.map { it.label.ifBlank { it.lang } } ?: emptyList())
-                    MenuGroup("Subtitles", ss, subIdx + 1) { subIdx = it - 1 }
-                    MenuGroup("Speed", SPEEDS, speed) { speed = it }
+                    val auto = stringResource(R.string.player_auto)
+                    val off = stringResource(R.string.s_off)
+                    val qs = listOf(auto) + (loaded?.info?.qualities?.map { it.label } ?: emptyList())
+                    MenuGroup(stringResource(R.string.player_quality), qs, quality) { quality = it }
+                    val ss = listOf(off) + (loaded?.tracks?.map { it.label.ifBlank { it.lang } } ?: emptyList())
+                    MenuGroup(stringResource(R.string.player_subtitles), ss, subIdx + 1) { subIdx = it - 1 }
+                    MenuGroup(stringResource(R.string.player_aspect), listOf(stringResource(R.string.player_aspect_fit), stringResource(R.string.player_aspect_fill)), if (fill) 1 else 0) { fill = it == 1 }
+                    val steps = listOf("5s", "10s", "15s", "30s", "60s")
+                    val stepVals = listOf(5, 10, 15, 30, 60)
+                    MenuGroup(stringResource(R.string.player_seek_step), steps, stepVals.indexOf(prefs.seekStep).coerceAtLeast(0)) {
+                        st.updatePrefs(prefs.copy(seekStep = stepVals[it]))
+                    }
+                    MenuGroup(stringResource(R.string.player_speed), SPEEDS, speed) { speed = it }
+                    ToggleLine(stringResource(R.string.player_auto_next), prefs.autoNext) {
+                        st.updatePrefs(prefs.copy(autoNext = it))
+                    }
+                    Hair(Modifier.padding(horizontal = 12.dp))
+                    Row(
+                        Modifier.fillMaxWidth().clip(Shp.R2).tap { menu = false; onOpenSettings() }.padding(12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        AIcon(AniIcons.Sliders, C.Ac2, 18.dp)
+                        AText(stringResource(R.string.player_ani_settings), color = C.Ac2, weight = 500)
+                    }
                 }
             }
         }

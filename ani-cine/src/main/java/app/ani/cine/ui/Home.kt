@@ -108,7 +108,6 @@ private fun rememberGroup(title: String): ShowGroup? {
 fun HomeScreen(onOpen: (ShowGroup) -> Unit) {
     val st = Graph.store
     val cfg = AnimeConfigRepo.config
-    val mode = st.prefs.mode
     val cont = st.hist.values.sortedByDescending { it.t }
         .mapNotNull { h -> st.group(h.gk)?.let { g -> h to g } }
         .distinctBy { it.second.key }.take(12)

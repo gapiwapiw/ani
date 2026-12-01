@@ -34,8 +34,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import app.ani.cine.R
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.layout.ContentScale
@@ -58,6 +61,7 @@ fun ShowScreen(
     toast: (String) -> Unit,
 ) {
     val st = Graph.store
+    val ctx = LocalContext.current
     val scroll = rememberScrollState()
     val thr = with(LocalDensity.current) { 180.dp.toPx() }
     val solid = scroll.value > thr
@@ -82,7 +86,8 @@ fun ShowScreen(
     val list = eps?.getOrNull().orEmpty()
     val resumeSeason = g.seasons.firstOrNull { it.id == latest?.sid } ?: season
     val resumeEp = latest?.ep ?: list.firstOrNull()?.number
-    val watchLabel = if (latest != null) "Continue episode ${latest.ep}" else "Watch" + (resumeEp?.let { " episode $it" } ?: "")
+    val watchLabel = if (latest != null) stringResource(R.string.continue_episode, latest.ep)
+    else resumeEp?.let { stringResource(R.string.watch_episode, it) } ?: stringResource(R.string.watch)
 
     Box(Modifier.fillMaxSize().background(C.Bg)) {
         Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
@@ -111,7 +116,7 @@ fun ShowScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (s.year.isNotBlank()) AText(s.year, color = C.Mut)
-                        if (list.isNotEmpty()) AText("${list.size} episodes", color = C.Mut)
+                        if (list.isNotEmpty()) AText(stringResource(R.string.show_episodes_fmt, list.size), color = C.Mut)
                         if (s.rating.isNotBlank()) Box(Modifier.hairBorder(Shp.R1).padding(horizontal = 6.dp)) { AText(s.rating, size = 12) }
                     }
                 }
@@ -127,12 +132,12 @@ fun ShowScreen(
                         Modifier.weight(1f), icon = AniIcons.PlayFilled,
                     )
                     IconBtn(
-                        AniIcons.Plus, "Watch later",
-                        { st.remember(g); st.toggleLater(g.key); toast(if (!later) "Saved to watch later" else "Removed from watch later") },
+                        AniIcons.Plus, stringResource(R.string.watch_later),
+                        { st.remember(g); st.toggleLater(g.key); toast(if (!later) ctx.getString(R.string.saved_later) else ctx.getString(R.string.removed_later)) },
                         tint = if (later) C.Ac2 else C.Tx, sq = true,
                     )
                     IconBtn(
-                        AniIcons.Download, "Download",
+                        AniIcons.Download, stringResource(R.string.download),
                         { if (resumeEp != null) onDownload(resumeSeason, resumeEp) },
                         sq = true,
                     )
@@ -144,7 +149,7 @@ fun ShowScreen(
                     )
                     if (s.desc.length > 140) {
                         AText(
-                            if (expanded) "Less" else "More",
+                            stringResource(if (expanded) R.string.less else R.string.more),
                             Modifier.padding(top = 4.dp).tap { expanded = !expanded },
                             size = 12, color = C.Ac2,
                         )
@@ -155,8 +160,8 @@ fun ShowScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    AText("Episodes", size = 18, weight = 600)
-                    Seg(listOf("Sub", "Dub"), if (mode == "dub") 1 else 0, { onMode(if (it == 1) "dub" else "sub") })
+                    AText(stringResource(R.string.episodes), size = 18, weight = 600)
+                    Seg(listOf(stringResource(R.string.sub), stringResource(R.string.dub)), if (mode == "dub") 1 else 0, { onMode(if (it == 1) "dub" else "sub") })
                 }
                 if (g.seasons.size > 1) {
                     Row(
@@ -175,9 +180,9 @@ fun ShowScreen(
                 }
                 val res = eps
                 when {
-                    res == null -> AText("Loading episodes…", Modifier.padding(vertical = 16.dp), color = C.Mut)
-                    res.isFailure -> Empty("Couldn’t load episodes", res.exceptionOrNull()?.message ?: "Try again later.")
-                    list.isEmpty() -> Empty("No episodes", "Nothing is available for ${if (mode == "dub") "dub" else "sub"} yet.")
+                    res == null -> AText(stringResource(R.string.loading_episodes), Modifier.padding(vertical = 16.dp), color = C.Mut)
+                    res.isFailure -> Empty(stringResource(R.string.episodes_failed), res.exceptionOrNull()?.message ?: stringResource(R.string.try_later))
+                    list.isEmpty() -> Empty(stringResource(R.string.no_episodes), stringResource(R.string.no_episodes_hint, stringResource(if (mode == "dub") R.string.dub else R.string.sub)))
                 }
                 val h = st.hist[season.id]
                 val titles = if (season.kind == "season") meta?.epTitles?.get(season.num) else null
@@ -188,7 +193,7 @@ fun ShowScreen(
                     val frac = if (w != null && w.second > 0) (w.first / w.second).toFloat() else 0f
                     val watched = frac > 0.92f
                     val cur = h?.ep == n && !watched
-                    val title = titles?.get(n)?.takeIf { it.isNotBlank() } ?: "Episode $n"
+                    val title = titles?.get(n)?.takeIf { it.isNotBlank() } ?: stringResource(R.string.episode_short, n)
                     Row(
                         Modifier.fillMaxWidth().padding(vertical = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -216,7 +221,7 @@ fun ShowScreen(
                             }
                         }
                         Column(Modifier.weight(0.56f).tap { onWatch(season, n) }) {
-                            AText("Episode $n", size = 12, color = C.Mut)
+                            AText(stringResource(R.string.episode_short, n), size = 12, color = C.Mut)
                             AText(
                                 title, Modifier.padding(top = 2.dp), weight = 500, maxLines = 2, lh = 1.3f,
                                 color = when {
@@ -241,7 +246,7 @@ fun ShowScreen(
                     }
                 }
                 if (list.size > limit) {
-                    Btn("Show more", { limit += 30 }, Modifier.fillMaxWidth().padding(top = 8.dp), ghost = true)
+                    Btn(stringResource(R.string.show_more_eps), { limit += 30 }, Modifier.fillMaxWidth().padding(top = 8.dp), ghost = true)
                 }
             }
             Box(Modifier.height(32.dp))
@@ -257,11 +262,11 @@ fun ShowScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val chip = if (solid) Color.Transparent else Color(0x99151413)
-            IconBtn(AniIcons.Back, "Back", onBack, bg = chip)
+            IconBtn(AniIcons.Back, stringResource(R.string.back), onBack, bg = chip)
             AText(s.title, Modifier.weight(1f).alpha(titleAlpha), size = 16, weight = 500, maxLines = 1)
             IconBtn(
-                if (liked) AniIcons.HeartFilled else AniIcons.Heart, "Add to my list",
-                { st.remember(g); st.toggleList(g.key); toast(if (!liked) "Added to my list" else "Removed from my list") },
+                if (liked) AniIcons.HeartFilled else AniIcons.Heart, stringResource(R.string.my_list),
+                { st.remember(g); st.toggleList(g.key); toast(if (!liked) ctx.getString(R.string.added_list) else ctx.getString(R.string.removed_list)) },
                 tint = if (liked) C.Ac2 else C.Tx, bg = chip,
             )
         }
